@@ -56,18 +56,18 @@ public class LikePageEntity {
 		DatastoreService datastore = DatastoreServiceFactory
 				.getDatastoreService();
 
-		Query gaeQuery = new Query("Pages");
-		PreparedQuery pq = datastore.prepare(gaeQuery);
+		Query pagesQuery = new Query("Pages");
+		PreparedQuery preparedPagesQuery = datastore.prepare(pagesQuery);
 
-		for (Entity entity : pq.asIterable()) {
+		for (Entity entity : preparedPagesQuery.asIterable()) {
 		//	System.out.println("name : "+entity.getProperty("name").toString());
 			if (entity.getProperty("PageName").toString().equals(PageName)) {
 				DatastoreService datastore2 = DatastoreServiceFactory
 						.getDatastoreService();
-				Transaction txn = datastore2.beginTransaction();
-				Query gaeQuery2 = new Query("LikePages");
-				PreparedQuery pq2 = datastore2.prepare(gaeQuery2);
-				List<Entity> list = pq2.asList(FetchOptions.Builder.withDefaults());
+				Transaction transaction = datastore2.beginTransaction();
+				Query likePagesQuery = new Query("LikePages");
+				PreparedQuery preparedLikePagesQuery = datastore2.prepare(likePagesQuery);
+				List<Entity> list = preparedLikePagesQuery.asList(FetchOptions.Builder.withDefaults());
 			//	System.out.println("Size = " + list.size());
 
 				try {
@@ -78,10 +78,10 @@ public class LikePageEntity {
 					
 
 					datastore2.put(employee);
-					txn.commit();
+					transaction.commit();
 				} finally {
-					if (txn.isActive()) {
-						txn.rollback();
+					if (transaction.isActive()) {
+						transaction.rollback();
 					}
 				}
 				return true;		
@@ -95,7 +95,7 @@ public class LikePageEntity {
 			//save save save 	
 				DatastoreService datastore2 = DatastoreServiceFactory
 						.getDatastoreService();
-				Transaction txn = datastore2.beginTransaction();
+				Transaction transaction = datastore2.beginTransaction();
 				Query gaeQuery2 = new Query("LikePages");
 				PreparedQuery pq2 = datastore2.prepare(gaeQuery2);
 				List<Entity> list = pq2.asList(FetchOptions.Builder.withDefaults());
@@ -109,10 +109,10 @@ public class LikePageEntity {
 					
 
 					datastore2.put(employee);
-					txn.commit();
+					transaction.commit();
 				} finally {
-					if (txn.isActive()) {
-						txn.rollback();
+					if (transaction.isActive()) {
+						transaction.rollback();
 					}
 				}
 				return true;		
