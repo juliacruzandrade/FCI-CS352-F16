@@ -56,19 +56,17 @@ public class LikePageEntity {
 		DatastoreService datastore = DatastoreServiceFactory
 				.getDatastoreService();
 
-		Query gaeQuery = new Query("Pages");
-		PreparedQuery pq = datastore.prepare(gaeQuery);
+		Query pagesQuery = new Query("Pages");
+		PreparedQuery pagesPreparedQuery = datastore.prepare(pagesQuery);
 
-		for (Entity entity : pq.asIterable()) {
+		for (Entity entity : pagesPreparedQuery.asIterable()) {
 		//	System.out.println("name : "+entity.getProperty("name").toString());
 			if (entity.getProperty("PageName").toString().equals(PageName)) {
-				DatastoreService datastore2 = DatastoreServiceFactory
-						.getDatastoreService();
-				Transaction txn = datastore2.beginTransaction();
-				Query gaeQuery2 = new Query("LikePages");
-				PreparedQuery pq2 = datastore2.prepare(gaeQuery2);
-				List<Entity> list = pq2.asList(FetchOptions.Builder.withDefaults());
-			//	System.out.println("Size = " + list.size());
+				Transaction transaction = datastore.beginTransaction();
+				Query likePagesQuery = new Query("LikePages");
+				PreparedQuery likePagesPreparedQuery = datastore.prepare(likePagesQuery);
+				List<Entity> likePagesList = likePagesPreparedQuery.asList(FetchOptions.Builder.withDefaults());
+			//	System.out.println("Size = " + likePagesList.size());
 
 				try {
 					Entity employee = new Entity("LikePages", list.size() + 2);
@@ -77,11 +75,11 @@ public class LikePageEntity {
 					employee.setProperty("UserName", this.UserName);
 					
 
-					datastore2.put(employee);
-					txn.commit();
+					datastore.put(employee);
+					transaction.commit();
 				} finally {
-					if (txn.isActive()) {
-						txn.rollback();
+					if (transaction.isActive()) {
+						transaction.rollback();
 					}
 				}
 				return true;		
