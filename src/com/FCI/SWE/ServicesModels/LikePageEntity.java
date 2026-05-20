@@ -57,18 +57,16 @@ public class LikePageEntity {
 				.getDatastoreService();
 
 		Query pagesQuery = new Query("Pages");
-		PreparedQuery preparedPagesQuery = datastore.prepare(pagesQuery);
+		PreparedQuery pagesPreparedQuery = datastore.prepare(pagesQuery);
 
-		for (Entity entity : preparedPagesQuery.asIterable()) {
+		for (Entity entity : pagesPreparedQuery.asIterable()) {
 		//	System.out.println("name : "+entity.getProperty("name").toString());
 			if (entity.getProperty("PageName").toString().equals(PageName)) {
-				DatastoreService datastore = DatastoreServiceFactory
-						.getDatastoreService();
 				Transaction transaction = datastore.beginTransaction();
 				Query likePagesQuery = new Query("LikePages");
-				PreparedQuery preparedLikePagesQuery = datastore.prepare(likePagesQuery);
-				List<Entity> list = preparedLikePagesQuery.asList(FetchOptions.Builder.withDefaults());
-			//	System.out.println("Size = " + list.size());
+				PreparedQuery likePagesPreparedQuery = datastore.prepare(likePagesQuery);
+				List<Entity> likePagesList = likePagesPreparedQuery.asList(FetchOptions.Builder.withDefaults());
+			//	System.out.println("Size = " + likePagesList.size());
 
 				try {
 					Entity employee = new Entity("LikePages", list.size() + 2);
@@ -93,11 +91,11 @@ public class LikePageEntity {
 		/*	if (entity.getProperty("PageName").toString().equals(PageName)) {
 			/*	System.out.println("yay");
 			//save save save 	
-				DatastoreService datastore = DatastoreServiceFactory
+				DatastoreService datastore2 = DatastoreServiceFactory
 						.getDatastoreService();
-				Transaction transaction = datastore.beginTransaction();
+				Transaction txn = datastore2.beginTransaction();
 				Query gaeQuery2 = new Query("LikePages");
-				PreparedQuery pq2 = datastore.prepare(gaeQuery2);
+				PreparedQuery pq2 = datastore2.prepare(gaeQuery2);
 				List<Entity> list = pq2.asList(FetchOptions.Builder.withDefaults());
 			//	System.out.println("Size = " + list.size());
 
@@ -108,11 +106,11 @@ public class LikePageEntity {
 					employee.setProperty("UserName", this.UserName);
 					
 
-					datastore.put(employee);
-					transaction.commit();
+					datastore2.put(employee);
+					txn.commit();
 				} finally {
-					if (transaction.isActive()) {
-						transaction.rollback();
+					if (txn.isActive()) {
+						txn.rollback();
 					}
 				}
 				return true;		
