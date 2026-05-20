@@ -62,11 +62,11 @@ public class LikePageEntity {
 		for (Entity entity : preparedPagesQuery.asIterable()) {
 		//	System.out.println("name : "+entity.getProperty("name").toString());
 			if (entity.getProperty("PageName").toString().equals(PageName)) {
-				DatastoreService datastore2 = DatastoreServiceFactory
+				DatastoreService datastore = DatastoreServiceFactory
 						.getDatastoreService();
-				Transaction transaction = datastore2.beginTransaction();
+				Transaction transaction = datastore.beginTransaction();
 				Query likePagesQuery = new Query("LikePages");
-				PreparedQuery preparedLikePagesQuery = datastore2.prepare(likePagesQuery);
+				PreparedQuery preparedLikePagesQuery = datastore.prepare(likePagesQuery);
 				List<Entity> list = preparedLikePagesQuery.asList(FetchOptions.Builder.withDefaults());
 			//	System.out.println("Size = " + list.size());
 
@@ -77,7 +77,7 @@ public class LikePageEntity {
 					employee.setProperty("UserName", this.UserName);
 					
 
-					datastore2.put(employee);
+					datastore.put(employee);
 					transaction.commit();
 				} finally {
 					if (transaction.isActive()) {
@@ -93,11 +93,11 @@ public class LikePageEntity {
 		/*	if (entity.getProperty("PageName").toString().equals(PageName)) {
 			/*	System.out.println("yay");
 			//save save save 	
-				DatastoreService datastore2 = DatastoreServiceFactory
+				DatastoreService datastore = DatastoreServiceFactory
 						.getDatastoreService();
-				Transaction transaction = datastore2.beginTransaction();
+				Transaction transaction = datastore.beginTransaction();
 				Query gaeQuery2 = new Query("LikePages");
-				PreparedQuery pq2 = datastore2.prepare(gaeQuery2);
+				PreparedQuery pq2 = datastore.prepare(gaeQuery2);
 				List<Entity> list = pq2.asList(FetchOptions.Builder.withDefaults());
 			//	System.out.println("Size = " + list.size());
 
@@ -108,7 +108,7 @@ public class LikePageEntity {
 					employee.setProperty("UserName", this.UserName);
 					
 
-					datastore2.put(employee);
+					datastore.put(employee);
 					transaction.commit();
 				} finally {
 					if (transaction.isActive()) {
